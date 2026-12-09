@@ -1,29 +1,3 @@
-<?php
-$resultado = 0;
-
-switch ($operacion) {
-    case 'suma':
-        $resultado = $num1 + $num2;
-        break;
-    case 'resta':
-        $resultado = $num1 - $num2;
-        break;
-    case 'multiplicacion':
-        $resultado = $num1 * $num2;
-        break;
-    case 'division':
-        if ($num2 != 0) {
-            $resultado = $num1 / $num2;
-        } else {
-            $resultado = "Error: División por cero";
-        }
-        break;
-    default:
-        $resultado = "Operación no válida";
-        break;
-}
-?>
-
 <!DOCTYPE html>
 <html lang="es">
 <head>

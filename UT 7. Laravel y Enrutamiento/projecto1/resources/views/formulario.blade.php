@@ -21,9 +21,6 @@
         <button type="submit" name="operacion" value="resta">Restar</button>
         <button type="submit" name="operacion" value="multiplicacion">Multiplicar</button>
         <button type="submit" name="operacion" value="division">Dividir</button>
-        
-        <br><br>
-        <button type="submit">Calcular</button>
     </form>
 </body>
 </html>
