@@ -21,7 +21,7 @@ function conectar(): mysqli
     return $con;
 }
 
-function validarUsuario($login, $clave){
+function comprobarUsuario($login, $clave){
     $con = conectar();
     $sql = "SELECT login, nombre FROM jugadores WHERE login = ? AND clave = ?";
 
@@ -47,4 +47,31 @@ function calcularPremio(array $tirada, array $premios): int {
         $tirada[0] == $tirada[1] || $tirada[0] == $tirada[2] || $tirada[1] == $tirada[2] => PREMIO_PAREJA,
         default => 0
     };
+}
+
+function calcularBalance(int $creditos): int {
+    return $creditos - CREDITOS_INICIALES;
+}
+
+
+function guardarPartida($login, $creditos, $tiradas) {
+    $con = conectar();
+
+    $sql = "UPDATE jugadores SET partidas = partidas + 1, tiradas = tiradas + ?, balance = ? WHERE login = ?";
+
+    $stmt = $con->prepare($sql);
+    $stmt->bind_param("iis", $tiradas, $creditos, $login);
+
+    return $stmt->execute();
+}
+
+function verEstadisticas() {
+    $con = conectar();
+
+    $sql = "SELECT nombre, partidas, tiradas, balance FROM jugadores ORDER BY balance DESC;";
+
+    $stmt = $con->prepare($sql);
+    $stmt->execute();
+
+    return $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
 }

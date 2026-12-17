@@ -8,16 +8,20 @@ $error = "";
 
 if (isset($_POST['entrar'])){
     
-  $resultado = validarUsuario($_POST['login'], $_POST['clave']);
-    if ($resultado){
-        $_SESSION['login'] = $resultado['login'];
-        $_SESSION['nombre'] = $resultado['nombre'];
-
-        header("Location: jugar.php");
-        exit();
-
+    if ($_POST['login'] == "" || $_POST['clave'] == ""){
+        $error = "Debe rellenar ambos campos.";
     } else {
-        $error = "Usuario o clave incorrectos. Vuelva a intentarlo.";
+        $resultado = comprobarUsuario($_POST['login'], $_POST['clave']);
+        if ($resultado){
+            $_SESSION['login'] = $resultado['login'];
+            $_SESSION['nombre'] = $resultado['nombre'];
+
+            header("Location: jugar.php");
+            exit();
+
+        } else {
+            $error = "Usuario o clave incorrectos. Vuelva a intentarlo.";
+        }
     }
 } 
 
