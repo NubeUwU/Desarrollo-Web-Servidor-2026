@@ -40,6 +40,7 @@
                 echo "<td>" . $jugador['partidas'] . "</td>";
                 echo "<td>" . $jugador['tiradas'] . "</td>";
                 echo "<td>" . $jugador['balance'] . "</td>";
+                // echo "<td><div class='barra' style='width: {$ancho}px;'></div></td>"; <-- Esto es para un gráfico de barras -->
                 echo "</tr>";
             }
         ?>
