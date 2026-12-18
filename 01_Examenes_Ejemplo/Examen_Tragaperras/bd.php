@@ -23,7 +23,7 @@ function conectar(): mysqli
 
 function comprobarUsuario($login, $clave){
     $con = conectar();
-    $sql = "SELECT login, nombre FROM jugadores WHERE login = ? AND clave = ?";
+    $sql = "SELECT nombre FROM usuarios WHERE login = ? AND clave = ?";
 
     $stmt = $con->prepare($sql);
     $stmt->bind_param("ss", $login, $clave);
